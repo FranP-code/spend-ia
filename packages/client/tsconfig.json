@@ -1,6 +1,6 @@
 {
   "extends": "../../tsconfig.json",
-  "files": ["../server/app.ts"],
+  "files": ["../server/app.ts", "../utils/index.ts"],
   "compilerOptions": {
     "rootDir": "../",
     "composite": true,
@@ -21,7 +21,8 @@
     "incremental": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "utils": ["../../utils"]
     },
     "plugins": [
       {

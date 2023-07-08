@@ -4,7 +4,15 @@
   "description": "",
   "main": "index.js",
   "private": true,
-  "workspaces": [
+  "workspaces": {
+    "packages": [
+      "packages/*"
+    ],
+    "nohoist": [
+      "**/babel-loader"
+    ]
+  },
+  "bk.workspaces": [
     "packages/*"
   ],
   "scripts": {
@@ -44,6 +52,7 @@
     "stylelint-config-styled-components": "^0.1.1",
     "stylelint-order": "^6.0.3",
     "stylelint-prettier": "^3.0.0",
-    "stylelint-processor-styled-components": "^1.10.0"
+    "stylelint-processor-styled-components": "^1.10.0",
+    "ts-loader": "^9.4.4"
   }
 }
