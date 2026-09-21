@@ -19,6 +19,8 @@ module.exports = {
     'typescript-sort-keys',
   ],
   rules: {
+    'css.lint.unknownAtRules': 'ignore',
+    'prefer-destructuring': 2,
     '@typescript-eslint/promise-function-async': 'off',
     '@typescript-eslint/strict-boolean-expressions': 'off',
     '@typescript-eslint/triple-slash-reference': 'off',

@@ -8,6 +8,7 @@
     "order/properties-alphabetical-order": true,
     "rule-empty-line-before": null,
     "string-quotes": "single",
-    "no-descending-specificity": null
+    "no-descending-specificity": null,
+    "at-rule-no-unknown": null
   }
 }

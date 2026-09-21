@@ -1,21 +1,22 @@
 import { z } from 'zod';
 import { Schema, model } from 'mongoose';
-import { type SpendingType } from '../types/spending';
+import { type SpendingTypeInput, type SpendingType } from '../types/spending';
 
 export const SpendingSchema = z.object({
   amount: z.number(),
-  currencyId: z.string(),
+  currency: z.string(),
   date: z.date(),
-  spendingCategoryId: z.string(),
-  userId: z.string(),
-} satisfies SpendingType);
+  spendingCategory: z.string(),
+  user: z.string(),
+} satisfies SpendingTypeInput);
 
 const schema = new Schema({
   amount: { required: true, type: Number },
-  currencyId: { required: true, type: String },
+  currency: { ref: 'Currency', required: true, type: Schema.Types.ObjectId },
+  // currencyId: { required: true, type: String },
   date: { required: true, type: Date },
-  spendingCategoryId: { required: true, type: String },
-  userId: { required: true, type: String },
-} satisfies SpendingType);
+  spendingCategory: { ref: 'SpendingCategory', required: true, type: Schema.Types.ObjectId },
+  user: { ref: 'User', required: true, type: Schema.Types.ObjectId },
+} satisfies SpendingTypeInput);
 
 export const Spending = model('Spending', schema);

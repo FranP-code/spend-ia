@@ -1,11 +1,14 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import Head from 'next/head';
 import styled, { ThemeProvider } from 'styled-components';
-import { APP_NAME, SPEND_SCREEN_ID } from 'utils/constants';
+import { APP_NAME, SPEND_SCREEN_ID, REGISTER_SPENDING_SCREEN_ID } from 'utils/constants';
 import { Header, SpendScreen } from '@/screens';
 import { type Tab } from '@/lib/types';
 import { useAppStore } from '@/lib/storage';
-import theme from '@/lib/theme';
+import theme, { Theme } from '@/lib/theme';
+import { trpcSwr } from '@/trpc';
+import { Loading } from '@/components';
+import { Auth } from '@/screens/Auth';
 
 const HeadIndex = (): JSX.Element => (
   <>
@@ -16,10 +19,15 @@ const HeadIndex = (): JSX.Element => (
   </>
 );
 
-const appRender = ({ tab }: { tab: Tab }): JSX.Element => {
+const appRender = ({ isLoading, tab }: { isLoading: boolean; tab: Tab }): JSX.Element => {
+  if (isLoading) {
+    return <Loading />;
+  }
   switch (tab.id) {
     case SPEND_SCREEN_ID:
       return <SpendScreen />;
+    case REGISTER_SPENDING_SCREEN_ID:
+      return <Auth />;
     default:
       return <></>;
   }
@@ -28,55 +36,35 @@ const appRender = ({ tab }: { tab: Tab }): JSX.Element => {
 function App(): JSX.Element {
   const tab = useAppStore((state) => state.tab);
   const setUserSpendData = useAppStore((state) => state.setUserSpendData);
-  setUserSpendData([
-    {
-      category: { backgroundColor: 'rgb(99, 128, 255)', label: 'invest' },
-      currency: {
-        id: 'usd',
-        label: 'usd',
-      },
-      date: new Date(),
-      value: 124,
-    },
-    {
-      category: { backgroundColor: 'rgb(99, 128, 255)', label: 'invest' },
-      currency: {
-        id: 'usd',
-        label: 'usd',
-      },
-      date: new Date(),
-      value: 124.1,
-    },
-    {
-      category: { backgroundColor: 'rgb(54, 162, 235)', label: 'school' },
-      currency: {
-        id: 'usd',
-        label: 'usd',
-      },
-      date: new Date(),
-      value: 124.43335,
-    },
-    {
-      category: { backgroundColor: 'rgb(145, 86, 255)', label: 'party' },
-      currency: {
-        id: 'usd',
-        label: 'usd',
-      },
-      date: new Date(),
-      value: 1242,
-    },
-  ]);
+
+  const {
+    data: userSpendingsData,
+    isLoading: userSpendingIsLoading,
+    error,
+  } = trpcSwr.userSpendings.useSWR();
+
+  const isLoading = useMemo(() => userSpendingIsLoading, [userSpendingIsLoading]);
+
+  if (userSpendingsData) setUserSpendData(userSpendingsData);
+
   return (
     <ThemeProvider theme={theme}>
-      <HeadIndex />
-      <Header />
-      <Body>{appRender({ tab })}</Body>
+      <AppContainer>
+        <HeadIndex />
+        <Header />
+        <Body>{appRender({ isLoading, tab })}</Body>
+      </AppContainer>
     </ThemeProvider>
   );
 }
 
-const Body = styled.div`
+const AppContainer = styled.div`
   height: 100%;
+`;
+
+const Body = styled.div<{ theme: Theme }>`
+  height: 100%;
+  background-color: ${({ theme }) => theme.colors.primary};
 `;
 
 export default App;

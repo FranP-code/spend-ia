@@ -1,4 +1,9 @@
-import { SPEND_SCREEN_ID, SPEND_SCREEN_NAME } from 'utils/constants';
+import {
+  REGISTER_SPENDING_SCREEN_ID,
+  REGISTER_SPENDING_SCREEN_NAME,
+  SPEND_SCREEN_ID,
+  SPEND_SCREEN_NAME,
+} from 'utils/constants';
 import { type Tab } from '../../lib/types';
 
 export const tabs: Tab[] = [
@@ -11,7 +16,7 @@ export const tabs: Tab[] = [
     title: SPEND_SCREEN_NAME,
   },
   {
-    id: 'tab-3',
-    title: 'Tab 3',
+    id: REGISTER_SPENDING_SCREEN_ID,
+    title: REGISTER_SPENDING_SCREEN_NAME,
   },
 ];

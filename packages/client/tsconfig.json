@@ -36,7 +36,8 @@
     "screens",
     "lib",
     "./*",
-    ".next/types/**/*.ts"
+    ".next/types/**/*.ts",
+    "../**/*.ts"
   ],
   "references": [
     {

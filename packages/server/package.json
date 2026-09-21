@@ -7,6 +7,8 @@
   "exports": "./dist/index.js",
   "devDependencies": {
     "@faker-js/faker": "^8.0.2",
+    "@types/jsonwebtoken": "^9.0.2",
+    "@types/node": "^20.4.10",
     "nodemon": "^2.0.22"
   },
   "scripts": {
@@ -19,7 +21,9 @@
     "@types/cors": "^2.8.13",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
+    "jsonwebtoken": "^9.0.1",
     "mongoose": "^7.3.1",
+    "next-auth": "^4.23.0",
     "ts-node": "^10.9.1"
   }
 }

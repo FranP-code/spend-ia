@@ -6,7 +6,7 @@ export default async (): Promise<void> => {
     return;
   }
   void import('@faker-js/faker').then(async ({ faker }) => {
-    const EMAIL = 'abc1234@gmail.com';
+    const EMAIL = 'abc123456@gmail.com';
     if (await User.exists({ email: EMAIL })) {
       return;
     }
@@ -36,10 +36,10 @@ export default async (): Promise<void> => {
     await Spending.insertMany(
       [...Array(10)].map(() => ({
         amount: Math.random() * 10000,
-        currencyId: getRandomItem(currencies).id,
+        currency: getRandomItem(currencies)._id,
         date: faker.date.past(),
-        spendingCategoryId: getRandomItem(spendingCategories).id,
-        userId: user.id,
+        spendingCategory: getRandomItem(spendingCategories)._id,
+        user: user._id,
       })),
     );
   });

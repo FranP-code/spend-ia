@@ -13,11 +13,4 @@ interface Category {
   label: string;
 }
 
-export interface UserSpendData {
-  category: Category;
-  currency: Currency;
-  date: Date;
-  value: number;
-}
-
 export type PieCircleData = Array<[[string, number], { backgroundColor: string; label: string }]>;

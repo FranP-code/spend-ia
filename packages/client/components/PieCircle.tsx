@@ -17,7 +17,7 @@ export const PieCircle = (props: { pieCircleData: PieCircleData }): JSX.Element 
   ];
   return (
     <PieCircleContainer>
-      <ChartContainer height={height}>
+      <ChartContainer>
         <StyledChart
           chartType="PieChart"
           data={[['X', 'Y'], ...data]}
@@ -43,8 +43,8 @@ export const PieCircle = (props: { pieCircleData: PieCircleData }): JSX.Element 
   );
 };
 
-const ChartContainer = styled.div<{ height: string }>`
-  height: ${({ height }) => height};
+const ChartContainer = styled.div`
+  height: 100%;
 `;
 
 const LegendContainer = styled.div`
